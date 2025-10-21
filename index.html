@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pino Heritage Models - Chạm vào lịch sử, Giữ lấy di sản</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bronze: #CD7F32;
+            --dark-bronze: #8B5A2B;
+            --antique-brown: #5C4033;
+            --black: #1a1a1a;
+            --ivory: #FFFFF0;
+            --gray: #4a4a4a;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            color: var(--black);
+            background: var(--ivory);
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--antique-brown), var(--dark-bronze));
+            color: var(--ivory);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--bronze);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        /* Hamburger Menu */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--ivory);
+            transition: all 0.3s;
+            border-radius: 2px;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+
+        nav a {
+            color: var(--ivory);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 1rem;
+        }
+
+        nav a:hover {
+            color: var(--bronze);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.6rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+            font-family: 'Georgia', serif;
+        }
+
+        .btn-primary {
+            background: var(--bronze);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--dark-bronze);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--ivory);
+            border: 2px solid var(--ivory);
+        }
+
+        .btn-secondary:hover {
+            background: var(--ivory);
+            color: var(--antique-brown);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%235C4033" width="1200" height="600"/><path fill="%23CD7F32" opacity="0.1" d="M0,300 Q300,200 600,300 T1200,300 L1200,600 L0,600 Z"/></svg>');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 8rem 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.7);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        /* Section */
+        section {
+            display: none;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 24px rgba(139, 90, 43, 0.3);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, var(--antique-brown), var(--bronze));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-title {
+            font-size: 1.3rem;
+            color: var(--antique-brown);
+            margin-bottom: 0.5rem;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            color: var(--bronze);
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+
+        /* Auth Forms */
+        .auth-container {
+            max-width: 450px;
+            margin: 4rem auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+        }
+
+        .auth-container h2 {
+            text-align: center;
+            color: var(--antique-brown);
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--gray);
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-family: 'Georgia', serif;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--bronze);
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .form-footer a {
+            color: var(--bronze);
+            text-decoration: none;
+        }
+
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Blog */
+        .blog-list {
+            display: grid;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .blog-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-left: 4px solid var(--bronze);
+        }
+
+        .blog-card h3 {
+            color: var(--antique-brown);
+            margin-bottom: 1rem;
+        }
+
+        /* Workshop */
+        .workshop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .workshop-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .workshop-card h3 {
+            color: var(--antique-brown);
+            margin-bottom: 1rem;
+        }
+
+        .workshop-price {
+            font-size: 1.8rem;
+            color: var(--bronze);
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+
+        /* Contact Form */
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .contact-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .contact-item h3 {
+            color: var(--antique-brown);
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--antique-brown);
+            color: var(--ivory);
+            padding: 3rem 2rem 1rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--bronze);
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: var(--ivory);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--bronze);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            font-size: 0.9rem;
+        }
+
+        /* User Menu */
+        .user-menu {
+            position: relative;
+            display: none;
+        }
+
+        .user-menu.active {
+            display: block;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--bronze);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-top: 3px solid var(--bronze);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1rem;
+            color: var(--gray);
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+            color: var(--antique-brown);
+        }
+
+        /* About Section */
+        .about-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin-top: 2rem;
+        }
+
+        .about-content h3 {
+            color: var(--antique-brown);
+            margin: 2rem 0 1rem;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .team-member {
+            text-align: center;
+            padding: 2rem;
+            background: var(--ivory);
+            border-radius: 8px;
+        }
+
+        .team-member h4 {
+            color: var(--antique-brown);
+            margin: 1rem 0 0.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            nav ul {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background: var(--antique-brown);
+                width: 100%;
+                text-align: center;
+                transition: left 0.3s;
+                padding: 2rem 0;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+                z-index: 999;
+            }
+
+            nav ul.active {
+                left: 0;
+            }
+
+            nav ul li {
+                margin: 0.5rem 0;
+            }
+
+            .auth-buttons {
+                flex-direction: column;
+                width: 100%;
+                padding: 0 2rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                padding: 0 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">Pino Heritage</div>
+            
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <ul id="navMenu">
+                <li><a href="#" onclick="showSection('home'); closeMenu()">Trang chủ</a></li>
+                <li><a href="#" onclick="showSection('shop'); closeMenu()">Sản phẩm</a></li>
+                <li><a href="#" onclick="showSection('about'); closeMenu()">Giới thiệu</a></li>
+                <li><a href="#" onclick="showSection('blog'); closeMenu()">Blog</a></li>
+                <li><a href="#" onclick="showSection('workshop'); closeMenu()">Workshop</a></li>
+                <li><a href="#" onclick="showSection('contact'); closeMenu()">Liên hệ</a></li>
+            </ul>
+
+            <div class="auth-buttons" id="authButtons">
+                <button class="btn btn-secondary" onclick="showSection('login')">Đăng nhập</button>
+                <button class="btn btn-primary" onclick="showSection('register')">Đăng ký</button>
+            </div>
+            <div class="user-menu" id="userMenu">
+                <div class="user-avatar" onclick="logout()">
+                    <span id="userInitial">U</span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home" class="active">
+        <div class="hero">
+            <h1>Khám phá lịch sử qua từng mô hình tinh xảo</h1>
+            <p>Chúng tôi mang quá khứ trở lại — để bạn có thể chạm, ngắm và cảm nhận lịch sử bằng đôi tay của mình.</p>
+            <button class="btn btn-primary" onclick="showSection('shop')">Khám phá bộ sưu tập</button>
+        </div>
+
+        <div class="container">
+            <h2 style="text-align: center; color: var(--antique-brown); margin-bottom: 2rem;">Giới thiệu thương hiệu</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto; font-size: 1.1rem; color: var(--gray);">
+                Pino Heritage Models là thương hiệu tiên phong trong lĩnh vực mô hình lịch sử tại Việt Nam. 
+                Chúng tôi tin rằng, mỗi mô hình không chỉ là tác phẩm nghệ thuật — mà còn là một phần ký ức văn hóa cần được lưu giữ và lan tỏa.
+            </p>
+
+            <h2 style="text-align: center; color: var(--antique-brown); margin: 3rem 0 2rem;">Bộ sưu tập nổi bật</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="pino1.jpg" alt="Trống đồng Đông Sơn" onerror="this.parentElement.innerHTML='🥁'">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Trống đồng Đông Sơn 1:12</h3>
+                        <p>Tái hiện văn hóa cổ đại Việt Nam với độ chính xác cao.</p>
+                        <div class="product-price">1.200.000đ</div>
+                        <button class="btn btn-primary" style="width: 100%;">Xem chi tiết</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="pino2.jpg" alt="Chiến binh Trần Hưng Đạo" onerror="this.parentElement.innerHTML='⚔️'">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Chiến binh Trần Hưng Đạo 3D</h3>
+                        <p>Anh hùng dân tộc với bộ giáp thời Trần chi tiết.</p>
+                        <div class="product-price">1.650.000đ</div>
+                        <button class="btn btn-primary" style="width: 100%;">Xem chi tiết</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="pino3.jpg" alt="Đại tướng Võ Nguyên Giáp" onerror="this.parentElement.innerHTML='⭐'">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Đại tướng Võ Nguyên Giáp</h3>
+                        <p>Vị tướng huyền thoại của dân tộc Việt Nam.</p>
+                        <div class="product-price">2.300.000đ</div>
+                        <button class="btn btn-primary" style="width: 100%;">Xem chi tiết</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="pino4.jpg" alt="Đấu sĩ La Mã" onerror="this.parentElement.innerHTML='🛡️'">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Đấu sĩ La Mã cổ đại</h3>
+                        <p>Gladius Edition - tái hiện võ sĩ giác đấu huyền thoại.</p>
+                        <div class="product-price">1.900.000đ</div>
+                        <button class="btn btn-primary" style="width: 100%;">Xem chi tiết</button>
+                    </div>
+                </div>
+            </div>
+
+            <h2 style="text-align: center; color: var(--antique-brown); margin: 4rem 0 2rem;">Khách hàng nói gì về chúng tôi</h2>
+            <div class="testimonials">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Mô hình cực kỳ chi tiết, mang lại cảm xúc thật khi dạy học cho học sinh!"</p>
+                    <p class="testimonial-author">— Cô Lan, giáo viên Lịch sử, Hà Nội</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Tôi mua tặng con trai — bé say mê lịch sử Việt hơn hẳn. Cảm ơn Pino Heritage Models!"</p>
+                    <p class="testimonial-author">— Anh Quân, phụ huynh, TP.HCM</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop Section -->
+    <section id="shop">
+        <div class="container">
+            <h1 style="text-align: center; color: var(--antique-brown); margin-bottom: 1rem;">Khám phá hơn 200 mô hình lịch sử</h1>
+            <p style="text-align: center; color: var(--gray); margin-bottom: 3rem;">Từ những chiến binh thời cổ đại đến công trình huyền thoại – mỗi sản phẩm là một phần câu chuyện của nhân loại.</p>
+            
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="pino5.jpg" alt="Chiến Binh Trần Hưng Đạo" onerror="this.parentElement.innerHTML='⚔️'">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Chiến Binh Trần Hưng Đạo</h3>
+                        <p>Phiên bản 3D Resin 1:10 - Tái hiện vị anh hùng với bộ giáp thời Trần, cờ hiệu khắc chữ "Sát Thát".</p>
+                        <p style="font-size: 0.9rem; color: var(--gray); margin-top: 0.5rem;">
+                            Kích thước: 25cm x 10cm<br>
+                            Chất liệu: Nhựa Resin cao cấp<br>
+                            Kèm hộp trưng bày gỗ
+                        </p>
+                        <div class="product-price">1.650.000đ</div>
+                        <button class="btn btn-primary" style="width: 100%;">Thêm vào giỏ</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="pino6.jpg" alt="Trống đồng Đông Sơn" onerror="this.parentElement.innerHTML='🥁'">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Trống đồng Đông Sơn 1:12</h3>
+                        <p>Di sản văn hóa Đông Sơn với độ chính xác cao, khắc họa tinh xảo.</p>
+                        <div class="product-price">1.200.000đ</div>
+                        <button class="btn btn-primary" style="width: 100%;">Thêm vào giỏ</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="pino7.jpg" alt="Đại tướng Võ Nguyên Giáp" onerror="this.parentElement.innerHTML='⭐'">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Đại tướng Võ Nguyên Giáp</h3>
+                        <p>Vị tướng huyền thoại, nhà quân sự xuất sắc của dân tộc Việt Nam.</p>
+                        <div class="product-price">2.300.000đ</div>
+                        <button class="btn btn-primary" style="width: 100%;">Thêm vào giỏ</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="pino8.jpg" alt="Đấu sĩ La Mã" onerror="this.parentElement.innerHTML='🛡️'">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Đấu sĩ La Mã - Gladius Edition</h3>
+                        <p>Tái hiện võ sĩ giác đấu huyền thoại của đế chế La Mã.</p>
+                        <div class="product-price">1.900.000đ</div>
+                        <button class="btn btn-primary" style="width: 100%;">Thêm vào giỏ</button>
+                    </div>
+                </div>
+            </div>12</h3>
+                        <p>Di sản văn hóa Đông Sơn với độ chính xác cao, khắc họa tinh xảo.</p>
+                        <div class="product-price">1.200.000đ</div>
+                        <button class="btn btn-primary" style="width: 100%;">Thêm vào giỏ</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="pino1.jpg" alt="Samurai Edo" onerror="this.parentElement.innerHTML='🗡️'">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Samurai Edo - Bản giới hạn</h3>
+                        <p>Chiến binh Nhật Bản thời kỳ Edo với áo giáp chi tiết.</p>
+                        <div class="product-price">2.300.000đ</div>
+                        <button class="btn btn-primary" style="width: 100%;">Thêm vào giỏ</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="pino1.jpg" alt="Đấu sĩ La Mã" onerror="this.parentElement.innerHTML='🛡️'">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Đấu sĩ La Mã - Gladius Edition</h3>
+                        <p>Tái hiện võ sĩ giác đấu huyền thoại của đế chế La Mã.</p>
+                        <div class="product-price">1.900.000đ</div>
+                        <button class="btn btn-primary" style="width: 100%;">Thêm vào giỏ</button>
+                    </div>
+                </div>
+            </div>12</h3>
+                        <p>Di sản văn hóa Đông Sơn với độ chính xác cao, khắc họa tinh xảo.</p>
+                        <div class="product-price">1.200.000đ</div>
+                        <button class="btn btn-primary" style="width: 100%;">Thêm vào giỏ</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🗡️</div>
+                    <div class="product-info">
+                        <h3 class="product-title">Samurai Edo - Bản giới hạn</h3>
+                        <p>Chiến binh Nhật Bản thời kỳ Edo với áo giáp chi tiết.</p>
+                        <div class="product-price">2.300.000đ</div>
+                        <button class="btn btn-primary" style="width: 100%;">Thêm vào giỏ</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🛡️</div>
+                    <div class="product-info">
+                        <h3 class="product-title">Đấu sĩ La Mã - Gladius Edition</h3>
+                        <p>Tái hiện võ sĩ giác đấu huyền thoại của đế chế La Mã.</p>
+                        <div class="product-price">1.900.000đ</div>
+                        <button class="btn btn-primary" style="width: 100%;">Thêm vào giỏ</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h1 style="text-align: center; color: var(--antique-brown); margin-bottom: 2rem;">Về Pino Heritage Models</h1>
+            <p style="text-align: center; font-size: 1.2rem; color: var(--gray); margin-bottom: 3rem;">Nơi lịch sử được tái sinh</p>
+            
+            <div class="about-content">
+                <p style="font-size: 1.1rem; line-height: 1.8;">
+                    Thành lập từ năm 2024, Pino Heritage Models là dự án kết hợp giữa nghệ thuật chế tác mô hình và nghiên cứu lịch sử. 
+                    Mục tiêu của chúng tôi là đưa lịch sử đến gần hơn với mọi người – từ học sinh, giáo viên đến nhà sưu tầm và du khách quốc tế.
+                </p>
+
+                <h3>🎯 Tầm nhìn</h3>
+                <p>Trở thành thương hiệu hàng đầu Đông Nam Á trong lĩnh vực mô hình lịch sử và trải nghiệm văn hóa.</p>
+
+                <h3>💫 Sứ mệnh</h3>
+                <ul style="line-height: 2; color: var(--gray);">
+                    <li>Gìn giữ và lan tỏa giá trị lịch sử Việt Nam</li>
+                    <li>Sáng tạo mô hình mang tính thẩm mỹ, giáo dục và sưu tầm cao</li>
+                    <li>Kết nối cộng đồng yêu lịch sử trên toàn cầu</li>
+                </ul>
+
+                <h3>👥 Đội ngũ</h3>
+                <div class="team-grid">
+                    <div class="team-member">
+                        
+                        <img src="pino9.jpg" alt="Nguyễn Huy Pino" style="width: 80px; height: 80px; border-radius: 50%; margin-bottom: 1rem;">
+                        <h4>Nguyễn Pino</h4>
+                        <p style="color: var(--bronze);">Nhà sáng lập</p>
+                        <p style="font-size: 0.9rem; color: var(--gray);">Đam mê lịch sử và văn hóa Việt</p>
+                    </div>
+                    <div class="team-member">
+                        <img src="pino10.jpg" alt="Nguyễn Bá Tuấn Đạt" style="width: 80px; height: 80px; border-radius: 50%; margin-bottom: 1rem;">
+                        <h4>Nguyễn Bá Tuấn Đạt</h4>
+                        <p style="color: var(--bronze);">Nghệ nhân mô hình</p>
+                        <p style="font-size: 0.9rem; color: var(--gray);">Giám sát kỹ thuật</p>
+                    </div>
+                    <div class="team-member">
+                        <img src="pino11.jpg" alt="Nguyễn Minh Quang" style="width: 80px; height: 80px; border-radius: 50%; margin-bottom: 1rem;">
+                        <h4>Nguyễn Minh Quang</h4>
+                        <p style="color: var(--bronze);">Cố vấn lịch sử</p>
+                        <p style="font-size: 0.9rem; color: var(--gray);">Chuyên gia nghiên cứu</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog">
+        <div class="container">
+            <h1 style="text-align: center; color: var(--antique-brown); margin-bottom: 1rem;">Học lịch sử qua mô hình</h1>
+            <p style="text-align: center; color: var(--gray); margin-bottom: 3rem;">Cách mới để yêu quá khứ</p>
+            
+            <div class="blog-list">
+                <div class="blog-card">
+                    <h3>📜 Trống Đồng Đông Sơn – Di sản vượt thời gian</h3>
+                    <p style="color: var(--gray); margin: 1rem 0;">
+                        Câu chuyện về văn hóa Đông Sơn qua nghệ thuật chế tác tinh xảo. Khám phá ý nghĩa của từng chi tiết trên trống đồng cổ.
+                    </p>
+                    <button class="btn btn-secondary">Đọc thêm</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Workshop Section -->
+    <section id="workshop">
+        <div class="container">
+            <h1 style="text-align: center; color: var(--antique-brown); margin-bottom: 1rem;">Học – Làm – Sống cùng lịch sử</h1>
+            <p style="text-align: center; color: var(--gray); margin-bottom: 3rem;">
+                Pino Heritage Models không chỉ bán sản phẩm — chúng tôi tổ chức các workshop thực hành, 
+                nơi bạn được tự tay tạo ra mô hình lịch sử của riêng mình.
+            </p>
+            
+            <div class="workshop-grid">
+                <div class="workshop-card">
+                    <div style="font-size: 4rem; margin-bottom: 1rem;">🏰</div>
+                    <h3>Lắp ráp Thành Cổ Loa 3D</h3>
+                    <p style="color: var(--gray); margin: 1rem 0;">
+                        Trải nghiệm lắp ráp thành cổ huyền thoại của An Dương Vương
+                    </p>
+                    <div class="workshop-price">350.000đ/người</div>
+                    <button class="btn btn-primary" style="width: 100%;">Đăng ký ngay</button>
+                </div>
+
+                <div class="workshop-card">
+                    <div style="font-size: 4rem; margin-bottom: 1rem;">🥁</div>
+                    <h3>Đúc Trống Đồng mini</h3>
+                    <p style="color: var(--gray); margin: 1rem 0;">
+                        Tự tay đúc trống đồng bằng khuôn đất theo phương pháp cổ truyền
+                    </p>
+                    <div class="workshop-price">290.000đ/người</div>
+                    <button class="btn btn-primary" style="width: 100%;">Đăng ký ngay</button>
+                </div>
+
+                <div class="workshop-card">
+                    <div style="font-size: 4rem; margin-bottom: 1rem;">🎨</div>
+                    <h3>Tô màu Chiến binh Samurai</h3>
+                    <p style="color: var(--gray); margin: 1rem 0;">
+                        Tô màu và hoàn thiện mô hình chiến binh Samurai của riêng bạn
+                    </p>
+                    <div class="workshop-price">250.000đ/người</div>
+                    <button class="btn btn-primary" style="width: 100%;">Đăng ký ngay</button>
+                </div>
+            </div>
+
+            <div style="background: white; padding: 2rem; border-radius: 8px; margin-top: 3rem; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+                <h3 style="color: var(--antique-brown); margin-bottom: 1rem;">📅 Sự kiện sắp tới</h3>
+                <ul style="line-height: 2; color: var(--gray);">
+                    <li>🎪 Workshop: "Tái hiện chiến thắng Bạch Đằng qua mô hình 3D" – 15/11/2025</li>
+                    <li>🏛️ Sự kiện: "Triển lãm Mini – 100 mô hình Việt Nam cổ đại"</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h1 style="text-align: center; color: var(--antique-brown); margin-bottom: 3rem;">Kết nối cùng Pino Heritage Models</h1>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">📍</div>
+                    <h3>Địa chỉ</h3>
+                    <p style="color: var(--gray);">Huyện Hoài Đức<br>TP. Hà Nội</p>
+                </div>
+                <div class="contact-item">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">📞</div>
+                    <h3>Hotline</h3>
+                    <p style="color: var(--gray);">0975 079 266</p>
+                </div>
+                <div class="contact-item">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">✉️</div>
+                    <h3>Email</h3>
+                    <p style="color: var(--gray);">pinosixtrai@gmail.com</p>
+                </div>
+            </div>
+
+            <div style="background: white; padding: 3rem; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); max-width: 600px; margin: 0 auto;">
+                <h2 style="text-align: center; color: var(--antique-brown); margin-bottom: 2rem;">Gửi tin nhắn cho chúng tôi</h2>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label>Họ và tên *</label>
+                        <input type="text" required placeholder="Nhập họ tên của bạn">
+                    </div>
+                    <div class="form-group">
+                        <label>Email *</label>
+                        <input type="email" required placeholder="email@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Nội dung *</label>
+                        <textarea style="width: 100%; padding: 0.8rem; border: 2px solid #ddd; border-radius: 6px; font-family: 'Georgia', serif; min-height: 150px;" required placeholder="Nhập nội dung tin nhắn..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Gửi tin nhắn</button>
+                </form>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <h3 style="color: var(--antique-brown); margin-bottom: 1rem;">Kết nối với chúng tôi</h3>
+                <div style="display: flex; gap: 1rem; justify-content: center; font-size: 2rem;">
+                    <a href="#" style="color: var(--bronze);">📘</a>
+                    <a href="#" style="color: var(--bronze);">📷</a>
+                    <a href="#" style="color: var(--bronze);">🎵</a>
+                    <a href="#" style="color: var(--bronze);">▶️</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Section -->
+    <section id="login">
+        <div class="auth-container">
+            <h2>Đăng nhập</h2>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="loginEmail" required placeholder="email@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Mật khẩu</label>
+                    <input type="password" id="loginPassword" required placeholder="Nhập mật khẩu">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Đăng nhập</button>
+                <div class="form-footer">
+                    <p>Chưa có tài khoản? <a href="#" onclick="showSection('register')">Đăng ký ngay</a></p>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Register Section -->
+    <section id="register">
+        <div class="auth-container">
+            <h2>Đăng ký tài khoản</h2>
+            <form id="registerForm" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label>Họ và tên *</label>
+                    <input type="text" id="registerName" required placeholder="Nhập họ tên đầy đủ">
+                </div>
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" id="registerEmail" required placeholder="email@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Số điện thoại</label>
+                    <input type="tel" id="registerPhone" placeholder="0909 888 999">
+                </div>
+                <div class="form-group">
+                    <label>Mật khẩu *</label>
+                    <input type="password" id="registerPassword" required placeholder="Tối thiểu 6 ký tự">
+                </div>
+                <div class="form-group">
+                    <label>Xác nhận mật khẩu *</label>
+                    <input type="password" id="registerConfirmPassword" required placeholder="Nhập lại mật khẩu">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Đăng ký</button>
+                <div class="form-footer">
+                    <p>Đã có tài khoản? <a href="#" onclick="showSection('login')">Đăng nhập</a></p>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Về Pino Heritage</h3>
+                <p style="color: var(--ivory); line-height: 1.8;">
+                    Nơi lịch sử sống lại qua từng chi tiết. 
+                    Chúng tôi mang đến những mô hình lịch sử tinh xảo, 
+                    gìn giữ và lan tỏa giá trị văn hóa Việt Nam.
+                </p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Liên kết nhanh</h3>
+                <ul>
+                    <li><a href="#" onclick="showSection('home')">Trang chủ</a></li>
+                    <li><a href="#" onclick="showSection('shop')">Sản phẩm</a></li>
+                    <li><a href="#" onclick="showSection('about')">Giới thiệu</a></li>
+                    <li><a href="#" onclick="showSection('blog')">Blog</a></li>
+                    <li><a href="#" onclick="showSection('workshop')">Workshop</a></li>
+                    <li><a href="#" onclick="showSection('contact')">Liên hệ</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Chính sách</h3>
+                <ul>
+                    <li><a href="#">Chính sách bảo hành</a></li>
+                    <li><a href="#">Chính sách bảo mật</a></li>
+                    <li><a href="#">Điều khoản dịch vụ</a></li>
+                    <li><a href="#">Hướng dẫn thanh toán</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Thông tin liên hệ</h3>
+                <p style="color: var(--ivory);">
+                    📍 Huyện Hoài Đức , TP.Hà Nội <br>
+                    📞 0975079266<br>
+                    ✉️ pinosixtrai@gmail.com
+                </p>
+                <div style="margin-top: 1rem; font-size: 1.5rem;">
+                    <a href="#" style="color: var(--bronze); margin-right: 0.5rem;">📘</a>
+                    <a href="#" style="color: var(--bronze); margin-right: 0.5rem;">📷</a>
+                    <a href="#" style="color: var(--bronze); margin-right: 0.5rem;">🎵</a>
+                    <a href="#" style="color: var(--bronze);">▶️</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>© 2025 Pino Heritage Models — All Rights Reserved.</p>
+            <p style="font-style: italic; margin-top: 0.5rem;">"Nơi lịch sử sống lại qua từng chi tiết."</p>
+            <p style="margin-top: 0.5rem;">Proudly crafted by Pino – Tinh hoa văn hóa, tinh xảo từng chi tiết.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Toggle Mobile Menu
+        function toggleMenu() {
+            const navMenu = document.getElementById('navMenu');
+            const hamburger = document.querySelector('.hamburger');
+            navMenu.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        }
+
+        // Close Mobile Menu
+        function closeMenu() {
+            const navMenu = document.getElementById('navMenu');
+            const hamburger = document.querySelector('.hamburger');
+            navMenu.classList.remove('active');
+            hamburger.classList.remove('active');
+        }
+
+        // Navigation
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+            window.scrollTo(0, 0);
+            closeMenu();
+        }
+
+        // Login Handler
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            // Simple validation (in real app, this would be server-side)
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const user = users.find(u => u.email === email && u.password === password);
+
+            if (user) {
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                updateAuthUI(user);
+                alert('Đăng nhập thành công!');
+                showSection('home');
+            } else {
+                alert('Email hoặc mật khẩu không đúng!');
+            }
+        }
+
+        // Register Handler
+        function handleRegister(event) {
+            event.preventDefault();
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const phone = document.getElementById('registerPhone').value;
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('registerConfirmPassword').value;
+
+            if (password !== confirmPassword) {
+                alert('Mật khẩu xác nhận không khớp!');
+                return;
+            }
+
+            if (password.length < 6) {
+                alert('Mật khẩu phải có ít nhất 6 ký tự!');
+                return;
+            }
+
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            
+            if (users.find(u => u.email === email)) {
+                alert('Email đã được sử dụng!');
+                return;
+            }
+
+            const newUser = { name, email, phone, password };
+            users.push(newUser);
+            localStorage.setItem('users', JSON.stringify(users));
+            localStorage.setItem('currentUser', JSON.stringify(newUser));
+
+            updateAuthUI(newUser);
+            alert('Đăng ký thành công!');
+            showSection('home');
+        }
+
+        // Update Auth UI
+        function updateAuthUI(user) {
+            document.getElementById('authButtons').style.display = 'none';
+            const userMenu = document.getElementById('userMenu');
+            userMenu.classList.add('active');
+            document.getElementById('userInitial').textContent = user.name.charAt(0).toUpperCase();
+        }
+
+        // Logout
+        function logout() {
+            if (confirm('Bạn có chắc muốn đăng xuất?')) {
+                localStorage.removeItem('currentUser');
+                document.getElementById('authButtons').style.display = 'flex';
+                document.getElementById('userMenu').classList.remove('active');
+                showSection('home');
+            }
+        }
+
+        // Contact Form
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Cảm ơn bạn đã liên hệ! Chúng tôi sẽ phản hồi sớm nhất có thể.');
+            this.reset();
+        });
+
+        // Check if user is logged in on page load
+        window.addEventListener('DOMContentLoaded', function() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+            if (currentUser) {
+                updateAuthUI(currentUser);
+            }
+        });
+    </script>
+</body>
+</html>    
+                <div class="blog-card">
+                    <h3>🎓 Vì sao mô hình giúp trẻ học Sử hiệu quả hơn sách giáo khoa?</h3>
+                    <p style="color: var(--gray); margin: 1rem 0;">
+                        Trải nghiệm trực quan giúp trẻ ghi nhớ sâu và yêu lịch sử thật sự. Nghiên cứu khoa học về phương pháp học tập hiệu quả.
+                    </p>
+                    <button class="btn btn-secondary">Đọc thêm</button>
+                </div>
+                
+                <div class="blog-card">
+                    <h3>🎨 Bên trong xưởng Pino Heritage Models</h3>
+                    <p style="color: var(--gray); margin: 1rem 0;">
+                       MỘT MÔ HÌNH SẢN XUẤT BÍ MẬT
+                    </p>
+                    <button class="btn btn-secondary">Đọc thêm</button>
+                </div>
